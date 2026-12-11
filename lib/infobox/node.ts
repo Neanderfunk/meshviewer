@@ -315,15 +315,22 @@ export function Node(el: HTMLElement, node: NodeData, linkScale: LinkScale, node
         );
       }
 
-      // Weitere Hinweise je Modell (lokaler Zusatz, modelHints)
-      for (const hint of config.modelHints ?? []) {
-        if (typeof node.model === "string" && hint.models.includes(node.model)) {
-          containerChildren.push(
-            h("div", { props: { className: hint.className ?? "hinweis" } }, [
-              h("div", { props: { innerHTML: hint.text } }),
-            ]),
-          );
-        }
+      // Hinweise je Modell (lokaler Zusatz, modelHints): ein Kasten, bei
+      // mehreren Treffern die Kurzfassungen als Stichpunkte
+      const hinweise = (config.modelHints ?? []).filter(
+        (hint) => typeof node.model === "string" && hint.models.includes(node.model),
+      );
+      if (hinweise.length > 0) {
+        const inhalt =
+          hinweise.length === 1
+            ? h("div", { props: { innerHTML: hinweise[0].text } })
+            : h("div", [
+                h(
+                  "ul",
+                  hinweise.map((hint) => h("li", { props: { innerHTML: hint.short ?? hint.text } })),
+                ),
+              ]);
+        containerChildren.push(h("div", { props: { className: hinweise[0].className ?? "hinweis" } }, [inhalt]));
       }
 
       // Attributes
