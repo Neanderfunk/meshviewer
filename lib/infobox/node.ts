@@ -315,6 +315,17 @@ export function Node(el: HTMLElement, node: NodeData, linkScale: LinkScale, node
         );
       }
 
+      // Weitere Hinweise je Modell (lokaler Zusatz, modelHints)
+      for (const hint of config.modelHints ?? []) {
+        if (typeof node.model === "string" && hint.models.includes(node.model)) {
+          containerChildren.push(
+            h("div", { props: { className: hint.className ?? "hinweis" } }, [
+              h("div", { props: { innerHTML: hint.text } }),
+            ]),
+          );
+        }
+      }
+
       // Attributes
       containerChildren.push(attributeTable);
 

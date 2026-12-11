@@ -132,6 +132,15 @@ strong {
   }
 }
 
+// Hinweis je Modell (lokaler Zusatz, modelHints): blau, weil Auskunft und
+// keine Warnung
+.hinweis {
+  @extend .deprecation_base;
+  div {
+    background: variables.$color-online;
+  }
+}
+
 .hw-img-container {
   display: flex;
   justify-content: center;

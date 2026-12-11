@@ -154,6 +154,15 @@ export interface Geo {
   option?: GeoJSONOptions;
 }
 
+// Hinweiskasten im Infofenster fuer bestimmte Modelle (lokaler Zusatz).
+// models: Modellnamen wie in nodeinfo hardware.model; text: HTML;
+// className: CSS-Klasse des Kastens, Vorgabe "hinweis" (blau).
+export interface ModelHint {
+  models: string[];
+  text: string;
+  className?: string;
+}
+
 export interface Config {
   siteName: string;
   dataPath: string[];
@@ -306,6 +315,8 @@ export interface Config {
   deprecated: string[];
   eol_text?: string;
   deprecation_text?: string;
+  // Weitere Hinweiskaesten je Modell (lokaler Zusatz), nach eol/deprecated
+  modelHints?: ModelHint[];
   domainNames: Domain[];
   node_custom: string; // Custom node replacement regex
   devicePictures: string;
