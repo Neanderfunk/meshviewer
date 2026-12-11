@@ -320,17 +320,18 @@ export function Node(el: HTMLElement, node: NodeData, linkScale: LinkScale, node
       const hinweise = (config.modelHints ?? []).filter(
         (hint) => typeof node.model === "string" && hint.models.includes(node.model),
       );
-      if (hinweise.length > 0) {
+      const erster = hinweise[0];
+      if (erster) {
         const inhalt =
           hinweise.length === 1
-            ? h("div", { props: { innerHTML: hinweise[0].text } })
+            ? h("div", { props: { innerHTML: erster.text } })
             : h("div", [
                 h(
                   "ul",
                   hinweise.map((hint) => h("li", { props: { innerHTML: hint.short ?? hint.text } })),
                 ),
               ]);
-        containerChildren.push(h("div", { props: { className: hinweise[0].className ?? "hinweis" } }, [inhalt]));
+        containerChildren.push(h("div", { props: { className: erster.className ?? "hinweis" } }, [inhalt]));
       }
 
       // Attributes
