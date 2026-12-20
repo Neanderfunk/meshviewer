@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Router } from "./router.js";
+import { Router, startView } from "./router.js";
 
 describe("Router.deepUrl", () => {
   it("navigates without adding an extra hash prefix", () => {
@@ -141,5 +141,42 @@ describe("Router standort=0", () => {
     const { fakeRouter } = ziele();
     const link = Router.prototype.generateLink.call(fakeRouter as never, { node: "abc" }, false);
     expect(link).toBe("#/abc?standort=0");
+  });
+});
+
+describe("Router startView (Neanderfunk)", () => {
+  it("nimmt nur graph aus der Konfiguration, sonst die Karte", () => {
+    expect(startView(undefined)).toBe("map");
+    expect(startView({})).toBe("map");
+    expect(startView({ startView: "graph" })).toBe("graph");
+    expect(startView({ startView: "nodes" })).toBe("map");
+  });
+
+  const route = (data: (string | undefined)[], init = false) => {
+    const view = vi.fn();
+    const fakeRouter = {
+      state: { lang: "de", view: "graph" },
+      currentState: {},
+      language: { getLocale: (l: string) => l },
+      targets: [],
+      init,
+      view,
+      gotoNode: vi.fn(),
+      gotoLink: vi.fn(),
+      resetView: vi.fn(),
+      getParams: () => ({}),
+      paramsToUrl: Router.prototype.paramsToUrl,
+      generateLink: Router.prototype.generateLink,
+    };
+    Router.prototype.customRoute.call(fakeRouter as never, { data, hashString: "" } as never);
+    return view;
+  };
+
+  it("zeigt ohne Ansicht im Link die Startansicht", () => {
+    expect(route([undefined, undefined])).toHaveBeenCalledWith({ view: "graph" });
+  });
+
+  it("laesst eine Ansicht im Link stehen, etwa einen Knoten auf der Karte", () => {
+    expect(route(["de", "map", "0123456789ab"])).toHaveBeenCalledWith({ view: "map" });
   });
 });

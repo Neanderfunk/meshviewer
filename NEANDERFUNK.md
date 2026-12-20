@@ -69,3 +69,4 @@ vite-plugin-checker brauchen mindestens Node 22.22. Diese Datei steht in
 Welche Commits unsere sind, zeigt dann
 `git log --no-merges --first-parent 6c68e3d..neanderfunk`.
 | Nur echte Adressen als Link | `showIPs`: ein Link entsteht nur aus IPv4 in Punktschreibweise oder einem IPv6-Literal, das der URL-Parser annimmt, mit `rel="noopener noreferrer"`; alles andere steht als Text da. Die Adressliste kommt ungeprüft vom Knoten, aus `evil.example` wurde sonst ein Link auf einen fremden Server (Prüfung 20.12.2026) |
+| Startansicht aus der Konfiguration | `startView`: `"graph"` öffnet die Karte im Mesh-Graphen, wenn der Link keine Ansicht nennt; Links mit Ansicht (`#/de/map/<node_id>`) bleiben, wie sie sind. Für Karten, deren Knoten keine Koordinaten melden, etwa die Not-Karte Hamburg (adorfer 21.12.2026) |

@@ -42,6 +42,12 @@ function routeGroup(data: RouteData, index: number): string | undefined {
   return data[String(index)];
 }
 
+// Neanderfunk: Ansicht, wenn der Link keine nennt. Nur "graph" weicht von
+// der Vorgabe ab, alles andere bleibt die Karte.
+export function startView(config?: { startView?: string }): string {
+  return config?.startView === "graph" ? "graph" : "map";
+}
+
 export class Router extends Navigo {
   init = false;
   objects: ObjectsLinksAndNodes = {
@@ -67,6 +73,9 @@ export class Router extends Navigo {
     super("/", { hash: true });
     this.language = language;
     this.state.lang = language.getLocale();
+    // Neanderfunk: Startansicht aus der Konfiguration (startView), etwa der
+    // Graph fuer eine Karte, deren Knoten keine Koordinaten melden
+    this.state.view = startView(typeof window !== "undefined" ? window.config : undefined);
     this.initRoutes();
   }
 

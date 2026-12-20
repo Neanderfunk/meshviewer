@@ -347,6 +347,9 @@ export interface Config {
   // gestrichelt, 5 und 6 GHz durchgezogen (braucht source_frequency/
   // target_frequency vom yanic-Fork); das Band steht ohnehin im Tooltip
   linkBandStyle?: boolean;
+  // Lokaler Zusatz: Ansicht beim Aufruf ohne Ansicht im Link, "map" (Vorgabe)
+  // oder "graph"; etwa fuer eine Karte, deren Knoten keine Koordinaten melden
+  startView?: "map" | "graph";
   // Lokaler Zusatz: "(VPN-Uplink)" im Tooltip von Online-Knoten mit eigenem
   // VPN-Link; die Hervorhebung selbst regeln die Stile icon["online.uplink"]
   // und icon["new.uplink"]
