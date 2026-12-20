@@ -23,6 +23,14 @@ export const getTileBBox = function getTileBBox(size: Point, map: Map, tileSize:
   return { minX: br.lat, minY: tl.lng, maxX: tl.lat, maxY: br.lng };
 };
 
+/**
+ * Lokaler Zusatz (Neanderfunk): hoechstens so viele Clientkreise je Knoten.
+ * Die Zahl kommt ungeprueft vom Knoten (respondd); 4294967295 "Clients"
+ * fror jedem Besucher den Tab ein (Pruefung 20.12.2026). Echte Knoten
+ * melden bisher hoechstens rund 60.
+ */
+export const MAX_CLIENT_KREISE = 500;
+
 export const positionClients = function positionClients(
   ctx: CanvasRenderingContext2D,
   point: Point,
@@ -30,7 +38,8 @@ export const positionClients = function positionClients(
   node: Node,
   startDistance: number,
 ) {
-  if (node.clients === 0) {
+  const clients = Math.min(Number(node.clients) || 0, MAX_CLIENT_KREISE);
+  if (clients <= 0) {
     return;
   }
 
@@ -42,10 +51,10 @@ export const positionClients = function positionClients(
   ctx.beginPath();
   ctx.fillStyle = config.client.wifi24;
 
-  for (let orbit = 0, i = 0; i < node.clients; orbit++) {
+  for (let orbit = 0, i = 0; i < clients; orbit++) {
     const distance = startDistance + orbit * 2 * radius * a;
     const n = Math.floor((Math.PI * distance) / (a * radius));
-    const delta = node.clients - i;
+    const delta = clients - i;
 
     for (let j = 0; j < Math.min(delta, n); i++, j++) {
       if (mode !== 1 && i >= node.clients_wifi24 + node.clients_wifi5) {
